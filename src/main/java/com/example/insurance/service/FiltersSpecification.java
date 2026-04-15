@@ -1,12 +1,14 @@
 package com.example.insurance.service;
 
-import com.example.insurance.constant.GlobalOperator;
-import com.example.insurance.dto.SearchRequestDto;
+import java.util.List;
+
 import org.springframework.data.jpa.domain.Specification;
 
-import java.util.List;
+import com.example.insurance.constant.GlobalOperator;
+import com.example.insurance.dto.SearchRequestDto;
 
 public interface FiltersSpecification<T> {
 
-    Specification<T> getSearchSpecification(List<SearchRequestDto> searchRequestDtos, GlobalOperator globalOperator);
+  Specification<T> getSearchSpecification(
+      List<SearchRequestDto> searchRequestDtos, GlobalOperator globalOperator);
 }

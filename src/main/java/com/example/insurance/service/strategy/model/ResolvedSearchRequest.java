@@ -1,42 +1,47 @@
 package com.example.insurance.service.strategy.model;
 
-import com.example.insurance.constant.Operation;
-
 import java.util.List;
+
+import com.example.insurance.constant.Operation;
 
 public class ResolvedSearchRequest {
 
-    private final String column;
-    private final Operation operation;
-    private final String joinTable;
-    private final Object singleValue;
-    private final List<Object> values;
+  private final String column;
+  private final Operation operation;
+  private final String joinTable;
+  private final Object singleValue;
+  private final List<Object> values;
 
-    public ResolvedSearchRequest(String column, Operation operation, String joinTable, Object singleValue, List<Object> values) {
-        this.column = column;
-        this.operation = operation;
-        this.joinTable = joinTable;
-        this.singleValue = singleValue;
-        this.values = values;
-    }
+  public ResolvedSearchRequest(
+      String column,
+      Operation operation,
+      String joinTable,
+      Object singleValue,
+      List<Object> values) {
+    this.column = column;
+    this.operation = operation;
+    this.joinTable = joinTable;
+    this.singleValue = singleValue;
+    this.values = values;
+  }
 
-    public String getColumn() {
-        return column;
-    }
+  public String getColumn() {
+    return column;
+  }
 
-    public Operation getOperation() {
-        return operation;
-    }
+  public Operation getOperation() {
+    return operation;
+  }
 
-    public String getJoinTable() {
-        return joinTable;
-    }
+  public String getJoinTable() {
+    return joinTable;
+  }
 
-    public Object getSingleValue() {
-        return singleValue;
-    }
+  public Object getSingleValue() {
+    return singleValue;
+  }
 
-    public List<Object> getValues() {
-        return values;
-    }
+  public List<Object> getValues() {
+    return values;
+  }
 }

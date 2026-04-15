@@ -36,7 +36,25 @@ class FilterControllerIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.length()").value(1))
-        .andExpect(jsonPath("$[0].policyNumber").value("POL-1004"));
+        .andExpect(jsonPath("$.data.length()").value(1))
+        .andExpect(jsonPath("$.data[0].policyNumber").value("POL-1004"));
+  }
+
+  @Test
+  void shouldReturn400WhenValidationFails() throws Exception {
+    String invalidRequest =
+        """
+                {
+                  "searchRequestDto": [],
+                  "globalOperator": "INVALID_OP"
+                }
+                """;
+
+    mockMvc
+        .perform(
+            post("/api/v1/filter/specification")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalidRequest))
+        .andExpect(status().isBadRequest());
   }
 }

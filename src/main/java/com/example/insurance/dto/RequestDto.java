@@ -4,29 +4,21 @@ import java.util.List;
 
 import com.example.insurance.constant.GlobalOperator;
 
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
 
+@Getter
 public class RequestDto {
 
-  @Valid @NotEmpty private List<SearchRequestDto> searchRequestDto;
+  private List<SearchRequestDto> searchRequestDto;
+  private GlobalOperator globalOperator;
 
-  @NotNull private GlobalOperator globalOperator;
-
-  public List<SearchRequestDto> getSearchRequestDto() {
-    return searchRequestDto;
-  }
-
-  public void setSearchRequestDto(List<SearchRequestDto> searchRequestDto) {
-    this.searchRequestDto = searchRequestDto;
-  }
-
-  public GlobalOperator getGlobalOperator() {
-    return globalOperator;
-  }
-
-  public void setGlobalOperator(GlobalOperator globalOperator) {
-    this.globalOperator = globalOperator;
+  public void validate() {
+    if (globalOperator == null) {
+      throw new IllegalArgumentException("Global operator is required");
+    }
+    if (searchRequestDto == null || searchRequestDto.isEmpty()) {
+      throw new IllegalArgumentException("Search requests cannot be empty");
+    }
+    searchRequestDto.forEach(SearchRequestDto::validate);
   }
 }

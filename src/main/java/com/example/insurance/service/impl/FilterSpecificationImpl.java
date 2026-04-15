@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.insurance.constant.GlobalOperator;
 import com.example.insurance.constant.Operation;
+import com.example.insurance.dto.RequestDto;
 import com.example.insurance.dto.SearchRequestDto;
 import com.example.insurance.service.FiltersSpecification;
 import com.example.insurance.service.RequestValueResolver;
@@ -45,8 +46,16 @@ public class FilterSpecificationImpl<T> implements FiltersSpecification<T> {
   }
 
   @Override
-  public Specification<T> getSearchSpecification(
-      List<SearchRequestDto> searchRequestDtos, GlobalOperator globalOperator) {
+  public Specification<T> getSearchSpecification(RequestDto requestDto) {
+    requestDto.validate();
+    return createSpecification(requestDto);
+  }
+
+  @NonNull
+  private Specification<T> createSpecification(RequestDto requestDto) {
+    List<SearchRequestDto> searchRequestDtos = requestDto.getSearchRequestDto();
+    GlobalOperator globalOperator = requestDto.getGlobalOperator();
+
     return (@NonNull Root<T> root,
         @NonNull CriteriaQuery<?> query,
         @NonNull CriteriaBuilder cb) -> {

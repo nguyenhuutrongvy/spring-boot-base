@@ -45,8 +45,7 @@ class FilterControllerIntegrationTest {
     String invalidRequest =
         """
                 {
-                  "searchRequestDto": [],
-                  "globalOperator": "INVALID_OP"
+                  "searchRequestDto": []
                 }
                 """;
 
@@ -55,6 +54,6 @@ class FilterControllerIntegrationTest {
             post("/api/v1/filter/specification")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(invalidRequest))
-        .andExpect(status().isBadRequest());
+        .andExpect(status().isUnprocessableEntity());
   }
 }

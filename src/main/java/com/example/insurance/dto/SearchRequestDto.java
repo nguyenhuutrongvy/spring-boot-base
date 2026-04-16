@@ -1,6 +1,8 @@
 package com.example.insurance.dto;
 
+import com.example.insurance.constant.Error;
 import com.example.insurance.constant.Operation;
+import com.example.insurance.exception.IllegalArgumentException;
 
 import lombok.Getter;
 
@@ -14,13 +16,13 @@ public class SearchRequestDto {
 
   public void validate() {
     if (column == null || column.isBlank()) {
-      throw new IllegalArgumentException("Column is required");
+      throw new IllegalArgumentException(Error.EMPTY_COLUMN_FIELD);
     }
     if (value == null || value.isBlank()) {
-      throw new IllegalArgumentException("Value is required");
+      throw new IllegalArgumentException(Error.EMPTY_VALUE_FIELD);
     }
     if (operation == null) {
-      throw new IllegalArgumentException("Operation is required");
+      throw new IllegalArgumentException(Error.EMPTY_OPERATION_FIELD);
     }
   }
 }

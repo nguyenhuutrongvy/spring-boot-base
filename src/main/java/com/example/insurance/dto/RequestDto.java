@@ -2,7 +2,9 @@ package com.example.insurance.dto;
 
 import java.util.List;
 
+import com.example.insurance.constant.Error;
 import com.example.insurance.constant.GlobalOperator;
+import com.example.insurance.exception.IllegalArgumentException;
 
 import lombok.Getter;
 
@@ -14,10 +16,10 @@ public class RequestDto {
 
   public void validate() {
     if (globalOperator == null) {
-      throw new IllegalArgumentException("Global operator is required");
+      throw new IllegalArgumentException(Error.REQUIRED_GLOBAL_OPERATOR);
     }
     if (searchRequestDto == null || searchRequestDto.isEmpty()) {
-      throw new IllegalArgumentException("Search requests cannot be empty");
+      throw new IllegalArgumentException(Error.EMPTY_SEARCH_REQUEST);
     }
     searchRequestDto.forEach(SearchRequestDto::validate);
   }

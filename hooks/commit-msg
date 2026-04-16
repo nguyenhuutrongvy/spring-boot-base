@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Run below command if we have no permission to execute the hook
+# chmod +x .git/hooks/commit-msg
+
 # Create a regex for a conventional commit.
 convetional_commit_regex="^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z \-]+\))?!?: .+$"
 

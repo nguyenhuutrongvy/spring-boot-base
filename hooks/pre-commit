@@ -1,2 +1,6 @@
 #!/usr/bin/env bash
+
+# Run below command if we have no permission to execute the hook
+# chmod +x .git/hooks/pre-commit
+
 mvn spotless:apply

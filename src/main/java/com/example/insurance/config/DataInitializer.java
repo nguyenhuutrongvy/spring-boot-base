@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 import com.example.insurance.domain.Coverage;
 import com.example.insurance.domain.Customer;
@@ -15,7 +14,6 @@ import com.example.insurance.repository.PolicyRepository;
 
 import jakarta.transaction.Transactional;
 
-@Component
 public class DataInitializer implements CommandLineRunner {
 
   private final CustomerRepository customerRepository;
